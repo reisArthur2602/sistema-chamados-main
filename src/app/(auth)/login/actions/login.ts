@@ -48,7 +48,7 @@ export async function login(input: LoginInput) {
         httpOnly: true,
         secure: env.NODE_ENV === 'production',
         sameSite: 'lax',
-        maxAge: 60 * 60 * 8,
+        maxAge: 60 * 60 * 24 * 30, // 30 dias
         path: '/',
     });
 
