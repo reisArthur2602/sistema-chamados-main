@@ -1,0 +1,103 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/app/generated"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum Role {
+    Admin
+    Member
+}
+
+enum TicketStatus {
+    open
+    in_progress
+    finished
+    closed
+}
+
+model User {
+    id           String   @id @default(uuid()) @db.Uuid
+    name         String   @db.VarChar(255)
+    username     String   @unique @db.VarChar(100)
+    passwordHash String   @map("password_hash") @db.VarChar(255)
+    role         Role
+    active       Boolean  @default(true)
+    createdAt    DateTime @default(now()) @map("created_at")
+    updatedAt    DateTime @updatedAt @map("updated_at")
+
+    openedTickets     Ticket[]          @relation("OpenedTickets")
+    assignedTickets   Ticket[]          @relation("AssignedTickets")
+    comments          Comment[]
+    attachments       Attachment[]
+    pushSubscriptions PushSubscription[]
+
+    @@map("users")
+}
+
+model Ticket {
+    id          String       @id @default(uuid()) @db.Uuid
+    title       String       @db.VarChar(255)
+    description String
+    status      TicketStatus @default(open)
+    active      Boolean      @default(true)
+    createdAt   DateTime     @default(now()) @map("created_at")
+    updatedAt   DateTime     @updatedAt @map("updated_at")
+
+    openedById   String  @map("opened_by_id") @db.Uuid
+    assignedToId String? @map("assigned_to_id") @db.Uuid
+
+    openedBy    User    @relation("OpenedTickets", fields: [openedById], references: [id])
+    assignedTo  User?   @relation("AssignedTickets", fields: [assignedToId], references: [id])
+
+    comments    Comment[]
+    attachments Attachment[]
+
+    @@map("tickets")
+}
+
+model Comment {
+    id        String   @id @default(uuid()) @db.Uuid
+    message   String
+    deleted   Boolean  @default(false)
+    createdAt DateTime @default(now()) @map("created_at")
+
+    ticketId String @map("ticket_id") @db.Uuid
+    userId   String @map("user_id") @db.Uuid
+
+    ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+    user   User   @relation(fields: [userId], references: [id])
+
+    @@map("comments")
+}
+
+model Attachment {
+    id         String   @id @default(uuid()) @db.Uuid
+    filePath   String   @map("file_path") @db.VarChar(500)
+    fileName   String   @map("file_name") @db.VarChar(255)
+    createdAt  DateTime @default(now()) @map("created_at")
+
+    ticketId     String @map("ticket_id") @db.Uuid
+    uploadedById String @map("uploaded_by_id") @db.Uuid
+
+    ticket     Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+    uploadedBy User   @relation(fields: [uploadedById], references: [id])
+
+    @@map("attachments")
+}
+
+model PushSubscription {
+    id        String   @id @default(uuid()) @db.Uuid
+    endpoint  String   @unique @db.VarChar(500)
+    p256dh    String   @db.VarChar(255)
+    auth      String   @db.VarChar(100)
+    createdAt DateTime @default(now()) @map("created_at")
+
+    userId String @map("user_id") @db.Uuid
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@map("push_subscriptions")
+}
