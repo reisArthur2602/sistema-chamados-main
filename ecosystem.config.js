@@ -2,7 +2,7 @@ module.exports = {
     apps: [
         {
             name: 'nexus',
-            script: '.next/standalone/server.js',
+            script: 'node_modules/.bin/next',
             args: 'start',
             cwd: './',
             instances: 1,
