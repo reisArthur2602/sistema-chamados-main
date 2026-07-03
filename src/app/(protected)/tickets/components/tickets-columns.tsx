@@ -121,7 +121,7 @@ export const ticketColumns = (
         size: 48,
         cell: ({ row }) => {
             const ticket = row.original;
-            const canDelete = ticket.openedBy.id === currentUserId && ticket.assignedTo.id === currentUserId;
+            const canDelete = ticket.openedBy.id === currentUserId && ticket.status === 'open';
 
             if (canDelete) {
                 return (

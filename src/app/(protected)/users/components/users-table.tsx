@@ -89,7 +89,7 @@ export function UsersTable({ data, currentUserId }: UsersTableProps) {
                         <SelectValue placeholder="Papel" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="all">Todos os papéis</SelectItem>
+                        <SelectItem value="all">Todos</SelectItem>
                         <SelectItem value="Admin">Admin</SelectItem>
                         <SelectItem value="Member">Membro</SelectItem>
                     </SelectContent>

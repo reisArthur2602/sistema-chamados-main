@@ -11,6 +11,9 @@ const users = [
     { username: 'escritorio', name: 'Escritório', role: 'Member' as const },
     { username: 'master', name: 'Master', role: 'Member' as const },
     { username: 'leandro', name: 'Leandro', role: 'Member' as const },
+    { username: 'manutencao', name: 'Manutenção', role: 'Member' as const },
+    { username: 'claro', name: 'Claro', role: 'Member' as const },
+    { username: 'flex', name: 'Flex', role: 'Member' as const },
 ];
 
 async function main() {

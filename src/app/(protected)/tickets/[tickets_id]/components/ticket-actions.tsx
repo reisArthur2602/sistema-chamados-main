@@ -41,53 +41,46 @@ export function TicketActions({
     const isOwner = currentUserId === openedById;
     const isAssigned = currentUserId === assignedToId;
 
-    if (isOwner && (status === 'open' || status === 'in_progress')) {
-        return (
-            <Button disabled={isPending} onClick={() => handleAction('finished')}>
-                <CheckIcon className="size-4" />
-                Finalizar
-            </Button>
-        );
+    const cancelButton = (
+        <Button
+            variant="outline"
+            disabled={isPending}
+            onClick={() => handleAction('closed')}
+            className="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-900/20"
+        >
+            <XIcon className="size-4" />
+            Cancelar
+        </Button>
+    );
+
+    if (status === 'open') {
+        if (isAssigned) {
+            return (
+                <div className="flex gap-2">
+                    {cancelButton}
+                    <Button disabled={isPending} onClick={() => handleAction('in_progress')}>
+                        <CheckIcon className="size-4" />
+                        Aceitar chamado
+                    </Button>
+                </div>
+            );
+        }
+        if (isOwner) return cancelButton;
     }
 
-    if (status === 'open' && isAssigned) {
-        return (
-            <div className="flex gap-2">
-                <Button
-                    variant="outline"
-                    disabled={isPending}
-                    onClick={() => handleAction('closed')}
-                    className="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-900/20"
-                >
-                    <XIcon className="size-4" />
-                    Cancelar
-                </Button>
-                <Button disabled={isPending} onClick={() => handleAction('in_progress')}>
-                    <CheckIcon className="size-4" />
-                    Aceitar chamado
-                </Button>
-            </div>
-        );
-    }
-
-    if (status === 'in_progress' && isAssigned) {
-        return (
-            <div className="flex gap-2">
-                <Button
-                    variant="outline"
-                    disabled={isPending}
-                    onClick={() => handleAction('closed')}
-                    className="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-900/20"
-                >
-                    <XIcon className="size-4" />
-                    Cancelar
-                </Button>
-                <Button disabled={isPending} onClick={() => handleAction('finished')}>
-                    <CheckIcon className="size-4" />
-                    Finalizar
-                </Button>
-            </div>
-        );
+    if (status === 'in_progress') {
+        if (isAssigned) {
+            return (
+                <div className="flex gap-2">
+                    {cancelButton}
+                    <Button disabled={isPending} onClick={() => handleAction('finished')}>
+                        <CheckIcon className="size-4" />
+                        Finalizar
+                    </Button>
+                </div>
+            );
+        }
+        if (isOwner) return cancelButton;
     }
 
     return null;

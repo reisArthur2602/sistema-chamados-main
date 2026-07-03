@@ -8,9 +8,9 @@ export async function deleteTicket(id: string) {
     const session = await requireAuth();
     const ticket = await prisma.ticket.findUniqueOrThrow({
         where: { id },
-        select: { openedById: true, assignedToId: true }
+        select: { openedById: true, status: true }
     });
-    if (ticket.openedById !== session.id || ticket.assignedToId !== session.id) {
+    if (ticket.openedById !== session.id || ticket.status !== 'open') {
         throw new Error('Sem permissão para excluir este chamado.');
     }
     await prisma.ticket.update({ where: { id }, data: { active: false } });
