@@ -37,7 +37,7 @@ export async function getTicket(id: string) {
     if (
         session.role === 'Member' &&
         ticket.openedBy.id !== session.id &&
-        ticket.assignedTo?.id !== session.id
+        ticket.assignedTo.id !== session.id
     ) {
         notFound();
     }

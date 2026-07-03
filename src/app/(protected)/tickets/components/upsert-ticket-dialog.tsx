@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -32,7 +33,7 @@ import { updateTicket } from '../actions/update-ticket';
 const createSchema = z.object({
     title: z.string().min(1, 'Título obrigatório').max(255, 'Máximo 255 caracteres'),
     description: z.string().min(1, 'Descrição obrigatória'),
-    assignedToId: z.string().optional(),
+    assignedToId: z.string({ message: 'Responsável obrigatório' }).min(1, 'Responsável obrigatório'),
 });
 
 const editSchema = z.object({
@@ -58,6 +59,7 @@ interface UpsertTicketDialogProps {
 export function UpsertTicketDialog({ users = [], ticket, open: controlledOpen, onOpenChange }: UpsertTicketDialogProps) {
     const isEdit = !!ticket;
     const [internalOpen, setInternalOpen] = useState(false);
+    const queryClient = useQueryClient();
 
     const open = isEdit ? (controlledOpen ?? false) : internalOpen;
     const setOpen = (v: boolean) => {
@@ -76,6 +78,7 @@ export function UpsertTicketDialog({ users = [], ticket, open: controlledOpen, o
 
     async function onCreateSubmit(data: CreateValues) {
         await createTicket(data);
+        queryClient.invalidateQueries({ queryKey: ['tickets'] });
         toast.success('Chamado criado com sucesso!');
         setOpen(false);
         createForm.reset();
@@ -83,6 +86,7 @@ export function UpsertTicketDialog({ users = [], ticket, open: controlledOpen, o
 
     async function onEditSubmit(data: EditValues) {
         await updateTicket(ticket!.id, data);
+        queryClient.invalidateQueries({ queryKey: ['tickets'] });
         toast.success('Chamado atualizado com sucesso!');
         setOpen(false);
     }
@@ -189,12 +193,7 @@ export function UpsertTicketDialog({ users = [], ticket, open: controlledOpen, o
                         </Field>
 
                         <Field data-invalid={!!createForm.formState.errors.assignedToId}>
-                            <FieldLabel>
-                                Atribuir para{' '}
-                                <span className="font-normal text-muted-foreground">
-                                    (opcional)
-                                </span>
-                            </FieldLabel>
+                            <FieldLabel>Atribuir para</FieldLabel>
                             <Controller
                                 name="assignedToId"
                                 control={createForm.control}
@@ -222,6 +221,9 @@ export function UpsertTicketDialog({ users = [], ticket, open: controlledOpen, o
                                         </SelectContent>
                                     </Select>
                                 )}
+                            />
+                            <FieldError
+                                errors={createForm.formState.errors.assignedToId ? [{ message: createForm.formState.errors.assignedToId.message }] : []}
                             />
                         </Field>
                     </FieldGroup>

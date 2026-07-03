@@ -2,13 +2,10 @@ import { Toaster } from '@/components/ui/sonner';
 import { TanstackQueryProvider } from '@/integrations/tanstack-query';
 import { cn } from '@/lib/utils';
 import type { Metadata } from 'next';
-import { ThemeProvider } from 'next-themes';
-import { Geist, Outfit } from 'next/font/google';
+import { DM_Sans } from 'next/font/google';
 import './globals.css';
 
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-title' });
-
-const geist = Geist({
+const dmSans = DM_Sans({
     subsets: ['latin'],
     variable: '--font-sans',
 });
@@ -27,22 +24,13 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html
-            lang="pt-BR"
-            className={cn('h-full', outfit.variable, geist.variable)}
-            suppressHydrationWarning
-        >
-            <body>
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="system"
-                    enableSystem
-                    disableTransitionOnChange
-                >
-                    <TanstackQueryProvider>{children}</TanstackQueryProvider>
-                    <Toaster richColors expand />
-                </ThemeProvider>
-            </body>
+        <html lang="pt-BR" className={cn('h-full dark', dmSans.variable)}>
+            <TanstackQueryProvider>
+                <body>
+                    {children}
+                    <Toaster richColors expand theme="dark" />
+                </body>
+            </TanstackQueryProvider>
         </html>
     );
 }

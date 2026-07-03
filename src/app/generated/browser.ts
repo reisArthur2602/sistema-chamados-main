@@ -37,8 +37,3 @@ export type Comment = Prisma.CommentModel
  * 
  */
 export type Attachment = Prisma.AttachmentModel
-/**
- * Model PushSubscription
- * 
- */
-export type PushSubscription = Prisma.PushSubscriptionModel

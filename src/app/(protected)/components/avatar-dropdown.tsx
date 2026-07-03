@@ -9,11 +9,10 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { getInitials } from '@/utils/get-initials';
 import { logout } from '@/utils/logout';
 import { useQueryClient } from '@tanstack/react-query';
-import { ChevronsUpDownIcon, LogOutIcon } from 'lucide-react';
+import { LogOutIcon } from 'lucide-react';
 
 interface AvatarDropdownProps {
     name: string;
@@ -24,66 +23,40 @@ export function AvatarDropdown({ name, username }: AvatarDropdownProps) {
     const queryClient = useQueryClient();
 
     async function handleLogout() {
-        try {
-            const sw = navigator.serviceWorker;
-            if (sw) {
-                const reg = await sw.ready;
-                const sub = await reg.pushManager?.getSubscription();
-                if (sub) {
-                    await fetch('/api/push/subscribe', {
-                        method: 'DELETE',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ endpoint: sub.endpoint }),
-                    });
-                    await sub.unsubscribe();
-                }
-            }
-        } catch {
-            // não bloqueia o logout em caso de falha
-        }
         await queryClient.invalidateQueries();
         queryClient.clear();
         await logout();
     }
 
     return (
-        <SidebarMenu>
-            <SidebarMenuItem>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <SidebarMenuButton size="lg" className="bg-transparent!">
-                            <Avatar className="size-7 shrink-0 rounded-md">
-                                <AvatarImage alt={name} />
-                                <AvatarFallback className="rounded-md text-xs">
-                                    {getInitials(name)}
-                                </AvatarFallback>
-                            </Avatar>
-                            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                <span className="truncate text-sm font-medium leading-none">
-                                    {name}
-                                </span>
-                                <span className="truncate text-xs text-muted-foreground">
-                                    @{username}
-                                </span>
-                            </div>
-                            <ChevronsUpDownIcon className="ml-auto size-4 shrink-0" />
-                        </SidebarMenuButton>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent side="top" align="start" className="w-56">
-                        <DropdownMenuLabel className="font-normal">
-                            <div className="flex flex-col gap-1">
-                                <p className="font-medium">{name}</p>
-                                <p className="text-xs text-muted-foreground">@{username}</p>
-                            </div>
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem variant="destructive" onClick={handleLogout}>
-                            <LogOutIcon />
-                            Sair
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </SidebarMenuItem>
-        </SidebarMenu>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <button className="flex items-center gap-2 rounded-md p-1 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+                    <Avatar className="size-8 shrink-0 rounded-md">
+                        <AvatarImage alt={name} />
+                        <AvatarFallback className="rounded-md text-xs">
+                            {getInitials(name)}
+                        </AvatarFallback>
+                    </Avatar>
+                    <div className="flex min-w-0 flex-col items-start gap-0.5 sm:hidden">
+                        <span className="truncate text-sm font-medium leading-none">{name}</span>
+                        <span className="truncate text-xs text-muted-foreground">@{username}</span>
+                    </div>
+                </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="bottom" align="end" className="w-56">
+                <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col gap-1">
+                        <p className="font-medium">{name}</p>
+                        <p className="text-xs text-muted-foreground">@{username}</p>
+                    </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onClick={handleLogout}>
+                    <LogOutIcon />
+                    Sair
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
     );
 }

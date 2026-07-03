@@ -4,7 +4,7 @@ import { formatDateTime } from '@/utils/format-date';
 
 interface TicketInfoProps {
     openedBy: { name: string };
-    assignedTo: { name: string } | null;
+    assignedTo: { name: string };
     createdAt: Date;
     updatedAt: Date;
 }
@@ -28,9 +28,7 @@ export function TicketInfo({ openedBy, assignedTo, createdAt, updatedAt }: Ticke
                     <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                         Atribuído para
                     </p>
-                    <p className={assignedTo ? '' : 'text-muted-foreground'}>
-                        {assignedTo?.name ?? 'Não atribuído'}
-                    </p>
+                    <p>{assignedTo.name}</p>
                 </div>
 
                 <Separator />

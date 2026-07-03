@@ -2,6 +2,7 @@
 
 import type { TicketStatus } from '@/app/generated/enums';
 import { Button } from '@/components/ui/button';
+import { useQueryClient } from '@tanstack/react-query';
 import { CheckIcon, XIcon } from 'lucide-react';
 import { useTransition } from 'react';
 import { toast } from 'sonner';
@@ -11,7 +12,7 @@ interface TicketActionsProps {
     id: string;
     status: TicketStatus;
     openedById: string;
-    assignedToId: string | null;
+    assignedToId: string;
     currentUserId: string;
 }
 
@@ -23,11 +24,13 @@ export function TicketActions({
     currentUserId,
 }: TicketActionsProps) {
     const [isPending, startTransition] = useTransition();
+    const queryClient = useQueryClient();
 
     function handleAction(next: TicketStatus) {
         startTransition(async () => {
             try {
                 await updateTicketStatus(id, next);
+                queryClient.invalidateQueries({ queryKey: ['tickets'] });
                 toast.success('Chamado atualizado.');
             } catch {
                 toast.error('Erro ao atualizar status.');

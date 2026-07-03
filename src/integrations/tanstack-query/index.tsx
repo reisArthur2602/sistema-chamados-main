@@ -10,6 +10,13 @@ export function TanstackQueryProvider({ children }: { children: React.ReactNode 
                 defaultOptions: {
                     queries: {
                         staleTime: 60 * 1000,
+                        gcTime: 2 * 60 * 1000,
+                        refetchOnWindowFocus: false,
+                        refetchOnReconnect: true,
+                        retry: false,
+                    },
+                    mutations: {
+                        retry: false,
                     },
                 },
             })

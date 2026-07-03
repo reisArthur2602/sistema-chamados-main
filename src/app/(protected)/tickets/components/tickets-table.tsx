@@ -18,6 +18,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { useQueryClient } from '@tanstack/react-query';
 import {
     flexRender,
     getCoreRowModel,
@@ -51,8 +52,12 @@ export function TicketsTable({ data, currentUserId }: TicketsTableProps) {
     const [globalFilter, setGlobalFilter] = useState('');
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
     const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 });
+    const queryClient = useQueryClient();
 
-    const columns = useMemo(() => ticketColumns(currentUserId), [currentUserId]);
+    const columns = useMemo(
+        () => ticketColumns(currentUserId, queryClient),
+        [currentUserId, queryClient]
+    );
 
     const table = useReactTable({
         data,
@@ -96,7 +101,7 @@ export function TicketsTable({ data, currentUserId }: TicketsTableProps) {
                     value={statusAtivo}
                     onValueChange={(v) => handleStatus(v as TicketStatus | 'todos')}
                 >
-                    <SelectTrigger className="w-fit">
+                    <SelectTrigger className="w-full sm:w-fit">
                         <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent>

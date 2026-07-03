@@ -31,6 +31,7 @@ export function TicketComments({ ticketId, status, currentUserId, openedById }: 
         queryKey: ['comments', ticketId],
         queryFn: () => getComments(ticketId),
         staleTime: 30_000,
+        refetchInterval: 30_000,
     });
 
     const isOwner = currentUserId === openedById;

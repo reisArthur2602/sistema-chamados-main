@@ -387,8 +387,7 @@ export const ModelName = {
   User: 'User',
   Ticket: 'Ticket',
   Comment: 'Comment',
-  Attachment: 'Attachment',
-  PushSubscription: 'PushSubscription'
+  Attachment: 'Attachment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -404,7 +403,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "ticket" | "comment" | "attachment" | "pushSubscription"
+    modelProps: "user" | "ticket" | "comment" | "attachment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -704,80 +703,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    PushSubscription: {
-      payload: Prisma.$PushSubscriptionPayload<ExtArgs>
-      fields: Prisma.PushSubscriptionFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PushSubscriptionFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PushSubscriptionFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
-        }
-        findFirst: {
-          args: Prisma.PushSubscriptionFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PushSubscriptionFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
-        }
-        findMany: {
-          args: Prisma.PushSubscriptionFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
-        }
-        create: {
-          args: Prisma.PushSubscriptionCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
-        }
-        createMany: {
-          args: Prisma.PushSubscriptionCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PushSubscriptionCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
-        }
-        delete: {
-          args: Prisma.PushSubscriptionDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
-        }
-        update: {
-          args: Prisma.PushSubscriptionUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
-        }
-        deleteMany: {
-          args: Prisma.PushSubscriptionDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PushSubscriptionUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PushSubscriptionUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
-        }
-        upsert: {
-          args: Prisma.PushSubscriptionUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
-        }
-        aggregate: {
-          args: Prisma.PushSubscriptionAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePushSubscription>
-        }
-        groupBy: {
-          args: Prisma.PushSubscriptionGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PushSubscriptionCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -870,18 +795,6 @@ export const AttachmentScalarFieldEnum = {
 export type AttachmentScalarFieldEnum = (typeof AttachmentScalarFieldEnum)[keyof typeof AttachmentScalarFieldEnum]
 
 
-export const PushSubscriptionScalarFieldEnum = {
-  id: 'id',
-  endpoint: 'endpoint',
-  p256dh: 'p256dh',
-  auth: 'auth',
-  createdAt: 'createdAt',
-  userId: 'userId'
-} as const
-
-export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
-
-
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -896,14 +809,6 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -1102,7 +1007,6 @@ export type GlobalOmitConfig = {
   ticket?: Prisma.TicketOmit
   comment?: Prisma.CommentOmit
   attachment?: Prisma.AttachmentOmit
-  pushSubscription?: Prisma.PushSubscriptionOmit
 }
 
 /* Types for Logging */

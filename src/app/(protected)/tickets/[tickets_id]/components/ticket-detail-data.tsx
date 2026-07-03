@@ -45,7 +45,7 @@ export async function TicketDetailData({ id }: { id: string }) {
                         id={ticket.id}
                         status={ticket.status}
                         openedById={ticket.openedBy.id}
-                        assignedToId={ticket.assignedTo?.id ?? null}
+                        assignedToId={ticket.assignedTo.id}
                         currentUserId={session!.id}
                     />
                 </div>

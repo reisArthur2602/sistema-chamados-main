@@ -3,10 +3,9 @@
 import { SESSION_COOKIE } from '@/constants';
 import { env } from '@/env';
 import { prisma } from '@/lib/prisma';
-import { checkRateLimit } from '@/lib/rate-limit';
 import { compare } from 'bcryptjs';
 import { sign } from 'jsonwebtoken';
-import { cookies, headers } from 'next/headers';
+import { cookies } from 'next/headers';
 
 interface LoginInput {
     username: string;
@@ -14,17 +13,6 @@ interface LoginInput {
 }
 
 export async function login(input: LoginInput) {
-    const headersList = await headers();
-    const ip =
-        headersList.get('x-forwarded-for')?.split(',')[0] ??
-        headersList.get('x-real-ip') ??
-        'unknown';
-
-    const allowed = checkRateLimit(`login:${ip}`, 5, 15 * 60 * 1000);
-    if (!allowed) {
-        return { ok: false, message: 'Muitas tentativas. Tente novamente em 15 minutos.' };
-    }
-
     const user = await prisma.user.findUnique({
         where: { username: input.username },
         select: { id: true, passwordHash: true, active: true },

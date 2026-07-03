@@ -10,6 +10,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatDate } from '@/utils/format-date';
 import { statusConfig } from '@/utils/status-config';
+import type { QueryClient } from '@tanstack/react-query';
 import type { ColumnDef } from '@tanstack/react-table';
 import { ArrowUpDownIcon, ArrowUpRightIcon, MoreHorizontalIcon, Trash2Icon } from 'lucide-react';
 import Link from 'next/link';
@@ -22,10 +23,13 @@ export type TicketRow = {
     status: TicketStatus;
     createdAt: Date;
     openedBy: { id: string; name: string };
-    assignedTo: { id: string; name: string } | null;
+    assignedTo: { id: string; name: string };
 };
 
-export const ticketColumns = (currentUserId: string): ColumnDef<TicketRow>[] => [
+export const ticketColumns = (
+    currentUserId: string,
+    queryClient: QueryClient
+): ColumnDef<TicketRow>[] => [
     {
         accessorKey: 'title',
         header: ({ column }) => (
@@ -80,7 +84,6 @@ export const ticketColumns = (currentUserId: string): ColumnDef<TicketRow>[] => 
         header: 'Atribuído para',
         cell: ({ row }) => {
             const assigned = row.original.assignedTo;
-            if (!assigned) return <span className="text-muted-foreground">—</span>;
             return (
                 <div className="flex items-center gap-2">
                     {assigned.id === currentUserId ? (
@@ -118,7 +121,7 @@ export const ticketColumns = (currentUserId: string): ColumnDef<TicketRow>[] => 
         size: 48,
         cell: ({ row }) => {
             const ticket = row.original;
-            const canDelete = ticket.openedBy.id === currentUserId && ticket.assignedTo?.id === currentUserId;
+            const canDelete = ticket.openedBy.id === currentUserId && ticket.assignedTo.id === currentUserId;
 
             if (canDelete) {
                 return (
@@ -141,6 +144,7 @@ export const ticketColumns = (currentUserId: string): ColumnDef<TicketRow>[] => 
                                 onClick={async () => {
                                     try {
                                         await deleteTicket(ticket.id);
+                                        queryClient.invalidateQueries({ queryKey: ['tickets'] });
                                         toast.success('Chamado excluído.');
                                     } catch (e) {
                                         toast.error(e instanceof Error ? e.message : 'Erro ao excluir chamado.');

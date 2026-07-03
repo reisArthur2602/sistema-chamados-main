@@ -36,8 +36,8 @@
     --sidebar-accent-foreground: oklch(0.325 0 0);
     --sidebar-border: oklch(0.9401 0 0);
     --sidebar-ring: oklch(0.7731 0 0);
-    --font-sans: 'Geist', ui-sans-serif, sans-serif;
-    --font-title: 'Outfit', ui-sans-serif, sans-serif;
+    --font-sans: 'DM Sans', ui-sans-serif, sans-serif;
+    --font-title: 'DM Sans', ui-sans-serif, sans-serif;
 
     --radius: 0.5rem;
     --shadow-x: 0;
@@ -91,8 +91,8 @@
     --sidebar-accent-foreground: oklch(0.8074 0.0142 93.0137);
     --sidebar-border: oklch(0.9401 0 0);
     --sidebar-ring: oklch(0.7731 0 0);
-    --font-sans: 'Geist', ui-sans-serif, sans-serif;
-    --font-title: 'Outfit', ui-sans-serif, sans-serif;
+    --font-sans: 'DM Sans', ui-sans-serif, sans-serif;
+    --font-title: 'DM Sans', ui-sans-serif, sans-serif;
     --radius: 0.5rem;
     --shadow-x: 0;
     --shadow-y: 1px;
